@@ -1,0 +1,10 @@
+# 可视化脚本读取的实验文件夹（对应 results/{experiment_dir}）
+experiment_dir: ppo_breakout_1
+
+# 可选：图表保存子目录（默认在 {results}/{experiment_dir}/plots/ 下）
+plots_subdir: plots
+
+# 图表参数
+figure_size: [10, 6]
+dpi: 150
+smooth_window: 10           # 移动平均窗口（适用于 reward / loss 曲线）

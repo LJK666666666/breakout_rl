@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(python -c \"import sys; print\\('Python at:', sys.executable\\)\")",
+      "Bash(python -c \"import torch; print\\('torch:', torch.__version__, 'cuda:', torch.cuda.is_available\\(\\)\\)\")",
+      "Bash(python -c \"import stable_baselines3; print\\('sb3:', stable_baselines3.__version__\\)\")",
+      "Bash(python -c \"import ale_py; print\\('ale-py:', ale_py.__version__\\)\")",
+      "Bash(python -c \"import gymnasium; print\\('gymnasium:', gymnasium.__version__\\)\")",
+      "Bash(pip show *)",
+      "Bash(findstr /R \"Name: Version: Location:\")",
+      "Bash(conda create *)",
+      "Bash(conda run *)",
+      "Bash(sed -i '23d' _memory/user.md)",
+      "Bash(sed -n '20,28p' _memory/user.md)"
+    ]
+  }
+}

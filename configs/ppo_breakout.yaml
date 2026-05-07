@@ -1,0 +1,41 @@
+# PPO Breakout 低频调整超参（高频参数走 CLI）
+# 来源: Stable-Baselines3 RL Zoo Atari PPO 标准配置
+
+env_id: ALE/Breakout-v5
+exp_name: ppo_breakout
+
+# Atari 包装器
+frame_stack: 4
+clip_reward: true            # 训练时裁剪 reward 到 {-1, 0, 1}
+terminal_on_life_loss: true  # 训练时按生命数切分 episode
+noop_max: 30
+frame_skip: 4
+screen_size: 84
+
+# PPO 超参
+policy: CnnPolicy
+n_envs: 8
+n_steps: 128
+batch_size: 256
+n_epochs: 4
+learning_rate: 2.5e-4
+clip_range: 0.1
+ent_coef: 0.01
+vf_coef: 0.5
+max_grad_norm: 0.5
+gae_lambda: 0.95
+gamma: 0.99
+normalize_advantage: true
+linear_schedule_lr: true       # 学习率线性衰减到 0
+linear_schedule_clip: true     # clip_range 线性衰减到 0
+
+# 训练总步数 / 评估频率
+total_timesteps: 10000000
+eval_freq: 100000              # 每多少 env-steps 做一次评估
+n_eval_episodes: 5
+log_interval: 1                # SB3 内置 logger 输出频率（每多少次 update 打印一次）
+
+# 日志/保存
+verbose: 1
+seed: 42
+device: auto                   # auto | cuda | cpu
